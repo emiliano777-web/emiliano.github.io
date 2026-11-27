@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tecnologías Digitales y Bienestar Emocional</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navegación -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <i class="fa-solid fa-brain logo-icon"></i>
+        <span>ABC Emociones</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#intro">Inicio</a></li>
+        <li><a href="#impacto">Impacto</a></li>
+        <li><a href="#desafios">Desafíos</a></li>
+        <li><a href="#imagen">Imagen Corporal</a></li>
+        <li><a href="#ia">Uso de IA</a></li>
+        <li><a href="#pedagogia">Guía Aula</a></li>
+      </ul>
+      <button class="mobile-menu-btn" id="mobile-btn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero / Introducción -->
+  <header id="intro" class="hero">
+    <div class="hero-content">
+      <span class="hero-badge"><i class="fa-solid fa-mobile-screen-button"></i> Uso de las tecnologías digitales</span>
+      <h1>Reconocer y comprender nuestra vida digital</h1>
+      <p>Internet, las redes sociales y las aplicaciones forman parte de nuestra cotidianidad[span_0](start_span)[span_0](end_span). Aprende cómo influyen en el bienestar, la identidad y las emociones de las personas adolescentes[span_1](start_span)[span_1](end_span).</p>
+      <div class="hero-actions">
+        <a href="#impacto" class="btn btn-primary">Explorar Impacto</a>
+        <a href="#quiz" class="btn btn-secondary">Test de Pensamiento Crítico</a>
+      </div>
+    </div>
+    <div class="hero-image-container">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop" alt="Jóvenes utilizando tecnología y conviviendo" class="hero-img">
+      <div class="stat-card">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <div>
+          <h4>Salud Mental</h4>
+          <p>Relacionada con el uso intensivo de smartphones y redes[span_2](start_span)[span_2](end_span).</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sección: Impacto (Beneficios vs Riesgos) -->
+    <section id="impacto" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Impacto en el Bienestar</h2>
+          <p>Las tecnologías permiten socializar y construir identidad[span_3](start_span)[span_3](end_span), pero un uso sin equilibrio conlleva riesgos significativos[span_4](start_span)[span_4](end_span).</p>
+        </div>
+
+        <div class="tabs-wrapper">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="ayudan">
+              <i class="fa-solid fa-circle-check"></i> ¿Cómo Ayudan?
+            </button>
+            <button class="tab-btn" data-tab="afectan">
+              <i class="fa-solid fa-triangle-exclamation"></i> ¿Cómo Afectan?
+            </button>
+          </div>
+
+          <div class="tab-content active" id="tab-ayudan">
+            <div class="grid-cards">
+              <div class="card card-positive">
+                <i class="fa-solid fa-comment-dots card-icon"></i>
+                <h3>Expresar ideas</h3>
+                <p>Facilitan la libre expresión de pensamientos y la creatividad individual[span_5](start_span)[span_5](end_span).</p>
+              </div>
+              <div class="card card-positive">
+                <i class="fa-solid fa-magnifying-glass card-icon"></i>
+                <h3>Información útil</h3>
+                <p>Permiten encontrar recursos actualizados y valiosos para la vida diaria[span_6](start_span)[span_6](end_span).</p>
+              </div>
+              <div class="card card-positive">
+                <i class="fa-solid fa-graduation-cap card-icon"></i>
+                <h3>Aprender cosas nuevas</h3>
+                <p>Abren puertas al aprendizaje continuo y habilidades tecnológicas[span_7](start_span)[span_7](end_span).</p>
+              </div>
+              <div class="card card-positive">
+                <i class="fa-solid fa-people-group card-icon"></i>
+                <h3>Conectar con personas</h3>
+                <p>Construyen espacios de socialización y sentido de pertenencia[span_8](start_span)[span_8](end_span).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="tab-afectan">
+            <div class="grid-cards">
+              <div class="card card-negative">
+                <i class="fa-solid fa-users-viewfinder card-icon"></i>
+                <h3>Comparación constante</h3>
+                <p>Llevan a medir el valor personal frente a las vidas idealizadas de otros[span_9](start_span)[span_9](end_span).</p>
+              </div>
+              <div class="card card-negative">
+                <i class="fa-solid fa-thumbs-up card-icon"></i>
+                <h3>Búsqueda de aprobación</h3>
+                <p>Generan dependencia de likes y retroalimentación externa continua[span_10](start_span)[span_10](end_span).</p>
+              </div>
+              <div class="card card-negative">
+                <i class="fa-solid fa-shield-virus card-icon"></i>
+                <h3>Exposición dañina</h3>
+                <p>Riesgo alto de sobreexposición a contenidos poco adecuados o tóxicos[span_11](start_span)[span_11](end_span).</p>
+              </div>
+              <div class="card card-negative">
+                <i class="fa-solid fa-bed card-icon"></i>
+                <h3>Pérdida de sueño</h3>
+                <p>El uso nocturno desmedido interrumpe los ciclos de descanso esenciales[span_12](start_span)[span_12](end_span).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección: Desafíos del Entorno Digital -->
+    <section id="desafios" class="section bg-alt">
+      <div class="container">
+        <div class="section-title">
+          <h2>Mecanismos y Desafíos Digitales</h2>
+          <p>Comprender la tecnología detrás de las pantallas es el primer paso para retomar el control[span_13](start_span)[span_13](end_span).</p>
+        </div>
+
+        <div class="challenges-grid">
+          <div class="challenge-card">
+            <div class="challenge-header">
+              <i class="fa-solid fa-code"></i>
+              <h3>Algoritmos</h3>
+            </div>
+            <p class="challenge-desc">Programas diseñados para ofrecer contenido basado en nuestros gustos previos[span_14](start_span)[span_14](end_span).</p>
+            <ul class="challenge-list">
+              <li><i class="fa-solid fa-xmark"></i> Muestran lo que engancha, no siempre lo verdadero[span_15](start_span)[span_15](end_span).</li>
+              <li><i class="fa-solid fa-xmark"></i> Incrementan el tiempo en línea sin notarlo[span_16](start_span)[span_16](end_span).</li>
+            </ul>
+          </div>
+
+          <div class="challenge-card">
+            <div class="challenge-header">
+              <i class="fa-solid fa-arrows-up-down"></i>
+              <h3>Scroll Infinito</h3>
+            </div>
+            <p class="challenge-desc">Pasar de un contenido a otro de forma ágil y continua sin detenerse[span_17](start_span)[span_17](end_span).</p>
+            <ul class="challenge-list">
+              <li><i class="fa-solid fa-xmark"></i> Hace perder la noción del tiempo[span_18](start_span)[span_18](end_span).</li>
+              <li><i class="fa-solid fa-xmark"></i> Quita horas de sueño y afecta la concentración[span_19](start_span)[span_19](end_span).</li>
+            </ul>
+          </div>
+
+          <div class="challenge-card">
+            <div class="challenge-header">
+              <i class="fa-solid fa-circle-nodes"></i>
+              <h3>Burbujas de Información</h3>
+            </div>
+            <p class="challenge-desc">Entornos donde los algoritmos rara vez proponen ideas distintas a las nuestras[span_20](start_span)[span_20](end_span).</p>
+            <ul class="challenge-list">
+              <li><i class="fa-solid fa-xmark"></i> Impiden conocer posturas diversas[span_21](start_span)[span_21](end_span).</li>
+              <li><i class="fa-solid fa-xmark"></i> Reducen la tolerancia hacia lo diferente[span_22](start_span)[span_22](end_span).</li>
+            </ul>
+          </div>
+
+          <div class="challenge-card">
+            <div class="challenge-header">
+              <i class="fa-solid fa-heart"></i>
+              <h3>Likes y Seguidores</h3>
+            </div>
+            <p class="challenge-desc">Mecanismos de validación que activan sensaciones inmediatas de recompensa[span_23](start_span)[span_23](end_span).</p>
+            <ul class="challenge-list">
+              <li><i class="fa-solid fa-xmark"></i> Efecto de recompensa corto que genera adicción[span_24](start_span)[span_24](end_span).</li>
+              <li><i class="fa-solid fa-xmark"></i> Aumentan la ansiedad, frustración e inseguridad[span_25](start_span)[span_25](end_span).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección: Imagen Corporal -->
+    <section id="imagen" class="section">
+      <div class="container">
+        <div class="body-image-layout">
+          <div class="body-image-text">
+            <h2>Imagen Corporal y Redes Sociales</h2>
+            <p class="lead">Exponerse constantemente a imágenes de impacto influye directamente en la construcción de la identidad y la relación con el propio cuerpo[span_26](start_span)[span_26](end_span).</p>
+            
+            <div class="impact-points">
+              <div class="point">
+                <i class="fa-solid fa-eye"></i>
+                <div>
+                  <h4>Obsesión con la apariencia</h4>
+                  <p>Excesiva fijación en la imagen pública proyectada ante los demás[span_27](start_span)[span_27](end_span).</p>
+                </div>
+              </div>
+              <div class="point">
+                <i class="fa-solid fa-scale-unbalanced"></i>
+                <div>
+                  <h4>Comparaciones desproporcionadas</h4>
+                  <p>Contraste constante frente a estándares idílicos e irrealistas[span_28](start_span)[span_28](end_span).</p>
+                </div>
+              </div>
+              <div class="point">
+                <i class="fa-solid fa-user-gear"></i>
+                <div>
+                  <h4>Autoexigencia crítica</h4>
+                  <p>Incremento de prejuicios severos hacia la propia figura[span_29](start_span)[span_29](end_span).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="body-image-card">
+            <h3>¿Por qué impacta más en la adolescencia?</h3>
+            <div class="reason-list">
+              <div class="reason-item">
+                <span class="num">1</span>
+                <div>
+                  <strong>Cambios corporales activos</strong>
+                  <p>Transiciones físicas naturales que pueden ocasionar vulnerabilidad o inseguridad[span_30](start_span)[span_30](end_span).</p>
+                </div>
+              </div>
+              <div class="reason-item">
+                <span class="num">2</span>
+                <div>
+                  <strong>Formación de identidad</strong>
+                  <p>Búsqueda activa por autodefinirse más allá del filtro de una pantalla[span_31](start_span)[span_31](end_span).</p>
+                </div>
+              </div>
+              <div class="reason-item">
+                <span class="num">3</span>
+                <div>
+                  <strong>Relevancia de la opinión ajena</strong>
+                  <p>La aprobación externa juega un rol prioritario en la autoestima en desarrollo[span_32](start_span)[span_32](end_span).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección: Inteligencia Artificial -->
+    <section id="ia" class="section bg-alt">
+      <div class="container">
+        <div class="section-title">
+          <h2>Inteligencia Artificial y Pensamiento Crítico</h2>
+          <p>La IA es una herramienta poderosa, pero no posee conciencia ni verdades absolutas[span_33](start_span)[span_33](end_span).</p>
+        </div>
+
+        <div class="ia-steps-grid">
+          <div class="step-card">
+            <div class="step-badge">1</div>
+            <h4>Respuestas Instantáneas</h4>
+            <p>Aunque contesta de inmediato, la IA no piensa, ni posee emociones o vivencias reales[span_34](start_span)[span_34](end_span).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">2</div>
+            <h4>Secuencia Algorítmica</h4>
+            <p>Opera evaluando datos según patrones previos, por lo que puede omitir otras perspectivas[span_35](start_span)[span_35](end_span).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">3</div>
+            <h4>Grandes Volúmenes de Datos</h4>
+            <p>Consume textos masivos de internet[span_36](start_span)[span_36](end_span). No toda esa información es verídica o neutral[span_37](start_span)[span_37](end_span).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">4</div>
+            <h4>Herramienta de Apoyo</h4>
+            <p>Úsala como apoyo[span_38](start_span)[span_38](end_span). Es vital contrastar, investigar y mantener un criterio independiente[span_39](start_span)[span_39](end_span).</p>
+          </div>
+        </div>
+
+        <!-- Interactive Quiz -->
+        <div id="quiz" class="quiz-container">
+          <div class="quiz-header">
+            <i class="fa-solid fa-lightbulb"></i>
+            <h3>Simulador de Criterio Digital</h3>
+          </div>
+          <div id="quiz-body">
+            <p id="quiz-question" class="quiz-question">¿Qué debes hacer cuando una IA te entrega una respuesta para una tarea escolar?</p>
+            <div class="quiz-options" id="quiz-options">
+              <button class="quiz-btn" onclick="checkAnswer(0)">Aceptarla como verdad absoluta sin dudar[span_40](start_span)[span_40](end_span).</button>
+              <button class="quiz-btn" onclick="checkAnswer(1)">Verificar la información, investigar y reflexionar con criterio propio[span_41](start_span)[span_41](end_span).</button>
+              <button class="quiz-btn" onclick="checkAnswer(2)">Copiar y pegar todo inmediatamente.</button>
+            </div>
+            <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección: Recomendaciones Pedagógicas -->
+    <section id="pedagogia" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Recomendaciones para el Aula</h2>
+          <p>Abordar la tecnología con enfoque preventivo, formativo y de respeto mutuo[span_42](start_span)[span_42](end_span).</p>
+        </div>
+
+        <div class="pedagogy-grid">
+          <div class="pedagogy-card">
+            <div class="p-icon"><i class="fa-solid fa-handshake-simple"></i></div>
+            <h3>Consentimiento Digital</h3>
+            <p>Analizar dilemas éticos al compartir imágenes, presión de pareja, reenvío de chats y el respeto incondicional de los límites[span_43](start_span)[span_43](end_span).</p>
+          </div>
+
+          <div class="pedagogy-card">
+            <div class="p-icon"><i class="fa-solid fa-user-shield"></i></div>
+            <h3>Huella Digital y Privacidad</h3>
+            <p>Promover prácticas como contraseñas seguras, ajustes de privacidad avanzados y la protección estricta de datos sensibles[span_44](start_span)[span_44](end_span).</p>
+          </div>
+
+          <div class="pedagogy-card">
+            <div class="p-icon"><i class="fa-solid fa-life-ring"></i></div>
+            <h3>Señales de Alerta</h3>
+            <p>Normalizar la petición de ayuda, brindar acompañamiento continuo sin revictimizar y activar rutas de protección institucional[span_45](start_span)[span_45](end_span).</p>
+          </div>
+        </div>
+
+        <div class="banner-corresponsabilidad">
+          <i class="fa-solid fa-building-columns"></i>
+          <p><strong>Corresponsabilidad Institucional:</strong> El acompañamiento no recae solo en los docentes[span_46](start_span)[span_46](end_span); las autoridades e instituciones deben garantizar infraestructura y condiciones formativas seguras[span_47](start_span)[span_47](end_span).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <p>&copy; 2026 ABC de las Emociones - Guía Pedagógica y de Bienestar Digital</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

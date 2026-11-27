@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slider de videos</title>
+  <link rel="stylesheet" href="css/videos.css">
+</head>
+<body>
+  <section id="galeria">
+    <h1>Mis videos</h1>
+    <p>Haz clic en cualquier video para verlo.</p>
+
+    <div class="slider">
+      <button class="flecha prev">&#8249;</button>
+      <div class="pista" id="pista">
+        
+        <button class="item" data-src="C:\Users\emili\OneDrive\Documentos\Paginaweb\videos\Avengers Doomsday  Tráiler Oficial  Doblado - Marvel Latinoamérica Oficial (1080p, h264).mp4">
+          <div class="miniatura">
+            <video src="C:\Users\emili\OneDrive\Documentos\Paginaweb\videos\Avengers Doomsday  Tráiler Oficial  Doblado - Marvel Latinoamérica Oficial (1080p, h264).mp4" preload="metadata" muted playsinline></video>
+            <div class="play"><span></span></div>
+          </div>
+          <div class="titulo">Avengers Doomsday</div>
+        </button>
+
+        <button class="item" data-src="C:\Users\emili\OneDrive\Documentos\Paginaweb\videos\El video más corto del mundo - Neb Raska (360p, h264).mp4">
+          <div class="miniatura">
+            <video src="C:\Users\emili\OneDrive\Documentos\Paginaweb\videos\El video más corto del mundo - Neb Raska (360p, h264).mp4" preload="metadata" muted playsinline></video>
+            <div class="play"><span></span></div>
+          </div>
+          <div class="titulo">Un gato</div>
+        </button>
+
+        <button class="item" data-src="C:\Users\emili\OneDrive\Documentos\Paginaweb\videos\Gato bailando (plantilla) - Rollito Mari Tierra (1080p, h264) (1).mp4">
+          <div class="miniatura">
+            <video src="C:\Users\emili\OneDrive\Documentos\Paginaweb\videos\Gato bailando (plantilla) - Rollito Mari Tierra (1080p, h264) (1).mp4" preload="metadata" muted playsinline></video>
+            <div class="play"><span></span></div>
+          </div>
+          <div class="titulo">Gato bailando</div>
+        </button>
+
+        <button class="item" data-src="C:\Users\emili\OneDrive\Documentos\Paginaweb\videos\Messi la pasó mal con Piqué al volante - VerTV Noticias (480p, h264).mp4">
+          <div class="miniatura">
+            <video src="C:\Users\emili\OneDrive\Documentos\Paginaweb\videos\Messi la pasó mal con Piqué al volante - VerTV Noticias (480p, h264).mp4" preload="metadata" muted playsinline></video>
+            <div class="play"><span></span></div>
+          </div>
+          <div class="titulo">Messi y Pique</div>
+        </button>
+
+      </div>
+      <button class="flecha next">&#8250;</button>
+    </div>
+  </section>
+
+  <dialog id="ventana">
+    <button class="cerrar" id="cerrar">&#10005;</button>
+    <video id="reproductor" controls playsinline></video>
+  </dialog>
+
+  <script src="js/codigo.js"></script>
+</body>
+</html>

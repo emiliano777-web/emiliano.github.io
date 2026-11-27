@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El ABC de las emociones - Mi mapa de emociones</title>
+  <!-- Tailwind CSS para el diseño estilizado -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome para los íconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              pink: '#F48FB1',
+              darkPink: '#AD1457',
+              purple: '#7B1FA2',
+              green: '#2E7D32',
+              bgLight: '#FCE4EC'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+      .shadow-xl, .shadow-md { box-shadow: none !important; }
+      .border-2 { border: 1px solid #ccc !important; }
+    }
+  </style>
+</head>
+<body class="bg-pink-50 text-gray-800 min-h-screen flex flex-col font-sans">
+
+  <!-- Encabezado / Branding -->
+  <header class="bg-white shadow-md border-b-4 border-pink-400 no-print">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-pink-100 p-2 rounded-full border-2 border-pink-400 text-pink-600">
+          <i class="fa-solid fa-heart-pulse text-3xl"></i>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold text-pink-700 tracking-wide">El ABC de las emociones</h1>
+          <p class="text-xs font-semibold text-purple-700 uppercase tracking-wider">Salud Mental para las y los Jóvenes</p>
+        </div>
+      </div>
+      <div class="bg-purple-50 border border-purple-200 text-purple-800 px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-2">
+        <i class="fa-solid fa-book-open text-purple-600"></i> Actividad 3: Mi mapa de emociones
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto w-full px-4 py-8 flex-grow">
+
+    <!-- Introducción -->
+    <section class="bg-white rounded-2xl shadow-md p-6 mb-8 border-l-8 border-pink-500">
+      <h2 class="text-xl font-bold text-gray-800 mb-3 flex items-center gap-2">
+        <i class="fa-solid fa-lightbulb text-amber-500"></i>
+        Introducción
+      </h2>
+      <p class="text-gray-700 leading-relaxed text-base">
+        Las emociones forman parte de nuestra vida diaria. Algunas veces sentimos alegría, tranquilidad o entusiasmo, pero también podemos sentir tristeza, enojo, miedo, preocupación o frustración. Todas las emociones son importantes porque nos ayudan a reconocer lo que nos está pasando y pueden orientarnos para tomar mejores decisiones.
+      </p>
+    </section>
+
+    <!-- Barra de progreso -->
+    <div class="bg-white rounded-xl shadow-sm p-4 mb-8 no-print border border-pink-100">
+      <div class="flex justify-between items-center mb-2 text-sm font-semibold text-gray-600">
+        <span>Progreso de la actividad</span>
+        <span id="progress-percent" class="text-pink-600">0%</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+        <div id="progress-bar" class="bg-gradient-to-r from-pink-400 to-purple-600 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Formulario interactivo -->
+    <form id="emotion-form" oninput="updateProgress()" class="space-y-8">
+
+      <!-- Paso 1: 5 Emociones recientes -->
+      <div class="bg-white rounded-2xl shadow-md p-6 border border-gray-100">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="bg-pink-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">1</span>
+          <h3 class="text-lg font-bold text-gray-800">Identifica 5 emociones recientes y sus situaciones</h3>
+        </div>
+        <p class="text-sm text-gray-600 mb-6">
+          Escribe el nombre de cinco emociones que hayas sentido recientemente y explica brevemente la situación en la que ocurrió cada una.
+        </p>
+
+        <div class="grid gap-4 sm:grid-cols-1">
+          <!-- Emoción 1 -->
+          <div class="p-4 bg-pink-50/50 rounded-xl border border-pink-100">
+            <label class="block font-semibold text-gray-700 text-sm mb-1">Emoción 1</label>
+            <input type="text" name="emo1_nombre" placeholder="Ej. Alegría, Miedo, Frustración..." class="w-full mb-2 p-2.5 border rounded-lg focus:ring-2 focus:ring-pink-400 outline-none text-sm">
+            <textarea name="emo1_sit" rows="2" placeholder="Explica brevemente la situación y qué ocurrió...[span_5](start_span)[span_5](end_span)" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-pink-400 outline-none text-sm"></textarea>
+          </div>
+          <!-- Emoción 2 -->
+          <div class="p-4 bg-purple-50/50 rounded-xl border border-purple-100">
+            <label class="block font-semibold text-gray-700 text-sm mb-1">Emoción 2</label>
+            <input type="text" name="emo2_nombre" placeholder="Nombre de la emoción...[span_7](start_span)[span_7](end_span)" class="w-full mb-2 p-2.5 border rounded-lg focus:ring-2 focus:ring-purple-400 outline-none text-sm">
+            <textarea name="emo2_sit" rows="2" placeholder="Explica brevemente la situación y qué ocurrió...[span_8](start_span)[span_8](end_span)" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-purple-400 outline-none text-sm"></textarea>
+          </div>
+          <!-- Emoción 3 -->
+          <div class="p-4 bg-pink-50/50 rounded-xl border border-pink-100">
+            <label class="block font-semibold text-gray-700 text-sm mb-1">Emoción 3</label>
+            <input type="text" name="emo3_nombre" placeholder="Nombre de la emoción...[span_10](start_span)[span_10](end_span)" class="w-full mb-2 p-2.5 border rounded-lg focus:ring-2 focus:ring-pink-400 outline-none text-sm">
+            <textarea name="emo3_sit" rows="2" placeholder="Explica brevemente la situación y qué ocurrió...[span_11](start_span)[span_11](end_span)" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-pink-400 outline-none text-sm"></textarea>
+          </div>
+          <!-- Emoción 4 -->
+          <div class="p-4 bg-purple-50/50 rounded-xl border border-purple-100">
+            <label class="block font-semibold text-gray-700 text-sm mb-1">Emoción 4</label>
+            <input type="text" name="emo4_nombre" placeholder="Nombre de la emoción...[span_13](start_span)[span_13](end_span)" class="w-full mb-2 p-2.5 border rounded-lg focus:ring-2 focus:ring-purple-400 outline-none text-sm">
+            <textarea name="emo4_sit" rows="2" placeholder="Explica brevemente la situación y qué ocurrió...[span_14](start_span)[span_14](end_span)" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-purple-400 outline-none text-sm"></textarea>
+          </div>
+          <!-- Emoción 5 -->
+          <div class="p-4 bg-pink-50/50 rounded-xl border border-pink-100">
+            <label class="block font-semibold text-gray-700 text-sm mb-1">Emoción 5</label>
+            <input type="text" name="emo5_nombre" placeholder="Nombre de la emoción...[span_16](start_span)[span_16](end_span)" class="w-full mb-2 p-2.5 border rounded-lg focus:ring-2 focus:ring-pink-400 outline-none text-sm">
+            <textarea name="emo5_sit" rows="2" placeholder="Explica brevemente la situación y qué ocurrió...[span_17](start_span)[span_17](end_span)" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-pink-400 outline-none text-sm"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 2: Análisis corporal y mental -->
+      <div class="bg-white rounded-2xl shadow-md p-6 border border-gray-100">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="bg-purple-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">2</span>
+          <h3 class="text-lg font-bold text-gray-800">Análisis detallado de una emoción</h3>
+        </div>
+        <p class="text-sm text-gray-600 mb-4">
+          Selecciona una de las emociones anteriores para profundizar en cómo la experimentas.
+        </p>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block font-semibold text-gray-700 text-sm mb-1">Emoción elegida</label>
+            <input type="text" name="emocion_elegida" placeholder="Escribe la emoción seleccionada...[span_21](start_span)[span_21](end_span)" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-purple-400 outline-none text-sm">
+          </div>
+
+          <div>
+            <label class="block font-semibold text-gray-700 text-sm mb-1">¿Cómo se siente en tu cuerpo?</label>
+            <textarea name="sensaciones_cuerpo" rows="3" placeholder="Ej. Tensión en hombros, aceleración del corazón, sudoración en las manos, ganas de estar solo...[span_23](start_span)[span_23](end_span)" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-purple-400 outline-none text-sm"></textarea>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-gray-700 text-sm mb-1">Pensamientos asociados</label>
+            <textarea name="pensamientos" rows="3" placeholder="Describe qué ideas o pensamientos pasan por tu mente al sentir esta emoción...[span_25](start_span)[span_25](end_span)" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-purple-400 outline-none text-sm"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 3: Reacciones y consecuencias -->
+      <div class="bg-white rounded-2xl shadow-md p-6 border border-gray-100">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="bg-pink-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">3</span>
+          <h3 class="text-lg font-bold text-gray-800">Reacción y consecuencias</h3>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block font-semibold text-gray-700 text-sm mb-1">¿Qué haces normalmente al experimentar esta emoción?</label>
+            <textarea name="accion_normal" rows="3" placeholder="Describe tu comportamiento habitual...[span_28](start_span)[span_28](end_span)" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-pink-400 outline-none text-sm"></textarea>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-gray-700 text-sm mb-1">¿Cómo reaccionan las personas cercanas</label>
+            <textarea name="reaccion_personas" rows="3" placeholder="Explica cómo responden tus familiares, amigos o personas de tu entorno...[span_30](start_span)[span_30](end_span)" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-pink-400 outline-none text-sm"></textarea>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-gray-700 text-sm mb-1">¿Tu manera de actuar te ayuda o puede causar problemas?</label>
+            <textarea name="evaluacion_actuar" rows="3" placeholder="Reflexiona sobre el impacto de tu reacción...[span_32](start_span)[span_32](end_span)" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-pink-400 outline-none text-sm"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 4: Estrategia de autorregulación -->
+      <div class="bg-white rounded-2xl shadow-md p-6 border border-gray-100">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="bg-purple-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">4</span>
+          <h3 class="text-lg font-bold text-gray-800">Estrategia para manejar la emoción</h3>
+        </div>
+        <p class="text-sm text-gray-600 mb-4">
+          Escribe una estrategia para manejar mejor esa emoción en el futuro (ej. hablar con alguien de confianza, respirar profundamente, escuchar música, etc.).[span_34](start_span)[span_34](end_span)
+        </p>
+
+        <div>
+          <textarea name="estrategia" rows="3" placeholder="Escribe tu estrategia de manejo...[span_35](start_span)[span_35](end_span)" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-purple-400 outline-none text-sm"></textarea>
+        </div>
+      </div>
+
+      <!-- Paso 5: Reflexión final -->
+      <div class="bg-white rounded-2xl shadow-md p-6 border border-gray-100">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="bg-pink-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">5</span>
+          <h3 class="text-lg font-bold text-gray-800">Reflexión final[span_36](start_span)[span_36](end_span)</h3>
+        </div>
+        <p class="text-sm text-gray-600 mb-4">
+          Escribe un pequeño párrafo sobre lo aprendido al identificar tus emociones y la importancia de expresarlas con autocuidado y respeto hacia los demás.[span_37](start_span)[span_37](end_span)
+        </p>
+
+        <div>
+          <textarea name="reflexion_final" rows="4" placeholder="Escribe tu reflexión...[span_38](start_span)[span_38](end_span)" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-pink-400 outline-none text-sm"></textarea>
+        </div>
+      </div>
+
+      <!-- Botones de Acción -->
+      <div class="flex flex-wrap gap-4 justify-between items-center no-print">
+        <button type="button" onclick="clearData()" class="px-5 py-2.5 border border-red-300 text-red-600 rounded-xl hover:bg-red-50 transition-colors font-medium text-sm flex items-center gap-2">
+          <i class="fa-solid fa-trash-can"></i> Borrar respuestas
+        </button>
+
+        <button type="button" onclick="window.print()" class="px-6 py-2.5 bg-purple-600 text-white font-medium rounded-xl hover:bg-purple-700 transition-colors shadow-md text-sm flex items-center gap-2">
+          <i class="fa-solid fa-print"></i> Guardar en PDF / Imprimir
+        </button>
+      </div>
+
+    </form>
+  </main>
+
+  <footer class="bg-white border-t py-4 text-center text-xs text-gray-500 no-print mt-8">
+    <p>Socioemocionales — El ABC de las emociones: Salud Mental para las y los Jóvenes[span_39](start_span)[span_39](end_span)</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('emotion-form');
+
+    // Guarda el progreso en tiempo real dentro del almacenamiento local del navegador
+    function updateProgress() {
+      const inputs = form.querySelectorAll('input[type="text"], textarea');
+      let filled = 0;
+      
+      inputs.forEach(input => {
+        if (input.value.trim() !== '') filled++;
+        localStorage.setItem('abc_emo_' + input.name, input.value);
+      });
+
+      const total = inputs.length;
+      const percentage = Math.round((filled / total) * 100);
+
+      document.getElementById('progress-bar').style.width = percentage + '%';
+      document.getElementById('progress-percent').innerText = percentage + '%';
+    }
+
+    // Carga los datos guardados al volver a abrir la página
+    function loadSavedData() {
+      const inputs = form.querySelectorAll('input[type="text"], textarea');
+      inputs.forEach(input => {
+        const savedValue = localStorage.getItem('abc_emo_' + input.name);
+        if (savedValue) {
+          input.value = savedValue;
+        }
+      });
+      updateProgress();
+    }
+
+    // Limpia todo el formulario
+    function clearData() {
+      if (confirm('¿Quieres reiniciar todas tus respuestas?')) {
+        localStorage.clear();
+        form.reset();
+        updateProgress();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', loadSavedData);
+  </script>
+</body>
+</html>

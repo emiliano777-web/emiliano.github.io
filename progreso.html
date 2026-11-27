@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack - Progreso</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header>
+        <h1>💪 FitTrack</h1>
+        <p>Organiza tu entrenamiento y registra tu progreso</p>
+    </header>
+    <nav>
+        <a href="paginapropia.html">Inicio</a>
+        <a href="rutina.html">Mi rutina</a>
+        <a href="progreso.html">Progreso</a>
+    </nav>
+    <main>
+        <section id="progreso">
+            <h2>📈 Seguimiento de progreso</h2>
+            <div class="progreso-form">
+                <label for="peso">Peso utilizado (kg):</label>
+                <input type="number" id="peso" placeholder="Ejemplo: 20">
+                <label for="fecha">Fecha:</label>
+                <input type="date" id="fecha">
+                <button onclick="registrarProgreso()">
+                    Registrar progreso
+                </button>
+            </div>
+            <div id="registroProgreso">
+                <p>Aún no tienes registros.</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>© 2026 FitTrack | Proyecto escolar</p>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>promedio</title>
+    <link rel="stylesheet" href="css/estylo.css">
+    <script src="js/gasolina.js" defer></script>
+</head>
+<body>
+    <div class="contenedor">
+
+        <h2>Gasoliner Poca Luz</h2>
+        <form id="miformulario">
+
+
+            <p>Ingresa los datos del viaje:</p>
+            <input type="text" id="nombre" placeholder="nombre del conductor">
+            <input type="number" id="distancia" placeholder="distancia recorrida (km)" min="1">
+            <input type="number" id="litros" placeholder="litros utilizados" min="0.1" step="0.1">
+            <input type="number" id="precio" placeholder="precio por litro" min="0.01" step="0.01">
+            <select id="gas">
+                <option value="">
+                Selecciona tipo de gasolina
+                </option>
+
+                <option value="Magna">Magna</option>
+
+                <option value="Diesel">Diesel</option>
+
+                <option value="Premium">Premium</option>
+
+            </select>
+
+            <button type="submit">Calcular gasto</button>
+
+            <div id="resultado" class="resultado"></div>
+
+        </div>
+
+    </form>
+</body>
+</html>

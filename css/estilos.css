@@ -1,0 +1,154 @@
+/* CONFIGURACIÓN GENERAL */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    /* 
+      CAMBIO AQUÍ: Agregamos una capa oscura semitransparente (linear-gradient) 
+      junto con tu imagen de fondo para que los textos resalten bien.
+      Sustituye 'fondo-gym.jpg' por el nombre de tu archivo de imagen o una URL de internet.
+    */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('imagenes\gym.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #222;
+    min-height: 100vh;
+}
+
+/* ENCABEZADO */
+header {
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+header h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+/* MENÚ */
+nav {
+    background-color: #222;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #00c853;
+}
+
+/* CONTENIDO */
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+section {
+    /* 
+      CAMBIO AQUÍ: Damos un fondo blanco con un toque de transparencia (0.95) 
+      para que el contenido contraste elegantemente con la imagen de fondo.
+    */
+    background-color: rgba(255, 255, 255, 0.95);
+    margin: 30px 0;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+/* INICIO */
+.inicio {
+    text-align: center;
+}
+
+.inicio p {
+    margin: 15px 0;
+}
+
+/* FORMULARIOS */
+.formulario,
+.progreso-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 500px;
+}
+
+input,
+select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+}
+
+/* BOTONES */
+button {
+    background-color: #00a844;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #007d32;
+}
+
+/* EJERCICIOS */
+.ejercicio {
+    background-color: #f0f0f0;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 5px solid #00a844;
+}
+
+.ejercicio h4 {
+    margin-bottom: 8px;
+}
+
+.completado {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* PROGRESO */
+.registro {
+    background-color: #f0f0f0;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    border-left: 5px solid #00a844;
+}
+
+/* PIE DE PÁGINA */
+footer {
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}

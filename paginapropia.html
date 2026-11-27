@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack - Inicio</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header>
+        <h1>💪 FitTrack</h1>
+        <p>Organiza tu entrenamiento y registra tu progreso</p>
+    </header>
+    <nav>
+        <a href="paginapropia.html">Inicio</a>
+        <a href="rutina.html">Mi rutina</a>
+        <a href="progreso.html">Progreso</a>
+    </nav>
+    <main>
+        <section id="inicio" class="inicio">
+            <h2>Bienvenido a FitTrack</h2>
+            
+            <div class="formulario" style="margin-bottom: 15px;">
+                <label for="nombreUsuario">Tu nombre:</label>
+                <input type="text" id="nombreUsuario" placeholder="Ejemplo: Emiliano">
+                <button onclick="guardarNombre()">Guardar nombre</button>
+            </div>
+            <p id="saludoPersonalizado" style="font-weight: bold; color: #ff5722;"></p>
+
+            <p>
+                Crea una rutina de entrenamiento y lleva un seguimiento
+                de tus avances.
+            </p>
+            <button onclick="mostrarMensaje()">
+                Comenzar entrenamiento
+            </button>
+            <p id="mensaje"></p>
+        </section>
+    </main>
+    <footer>
+        <p>© 2026 FitTrack | Proyecto escolar</p>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

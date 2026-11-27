@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>preinscripcion cbtis</title>
+    <link rel="stylesheet" href="css/estilo1.css">
+    <script src="js/formulario.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>preinscripcion al cbtis</h1>
+        <p>formulario para alumnos de tercero de secundaria</p>
+    </header>
+    <nav>
+        <a href="reinscripcio.html">registro</a>
+        <a href="recuperar.html">consultar registros</a>
+    </nav>
+    <main>
+        <h2>datos del alumno</h2>
+        <form id="formulario">
+            <!-- Nuevos campos de control -->
+            <label>número de ficha</label>
+            <input type="text" name="numero_ficha" value="00002" readonly>
+
+            <label>ciclo escolar</label>
+            <input type="text" name="ciclo" value="2023-2024" readonly>
+
+            <!-- Especialidades (3 opciones como en la ficha) -->
+            <label>especialidad - opción 1</label>
+            <select name="especialidad_1" required>
+                <option value="">selecciona una opcion</option>
+                <option value="enfermeria">050 BT ENFERMERIA GENERAL</option>
+                <option value="programacion">programacion</option>
+                <option value="contabilidad">contabilidad</option>
+                <option value="electronica">electronica</option>
+                <option value="mantenimiento">mantenimiento</option>
+            </select>
+
+            <label>especialidad - opción 2</label>
+            <select name="especialidad_2">
+                <option value="">selecciona una opcion</option>
+                <option value="administracion">176 BT ADMINISTRACION</option>
+                <option value="programacion">programacion</option>
+                <option value="contabilidad">contabilidad</option>
+            </select>
+
+            <label>especialidad - opción 3</label>
+            <select name="especialidad_3">
+                <option value="">selecciona una opcion</option>
+                <option value="contabilidad">078 BT CONTABILIDAD</option>
+                <option value="programacion">programacion</option>
+            </select>
+
+            <!-- Datos personales ajustados -->
+            <label>nombre(s)</label>
+            <input type="text" name="nombre" required>
+            
+            <label>apellido paterno</label>
+            <input type="text" name="apellido_paterno" required>
+
+            <label>apellido materno</label>
+            <input type="text" name="apellido_materno" required>
+
+            <label>curp</label>
+            <input type="text" name="curp" maxlength="18" required>
+
+            <label>sexo</label>
+            <select name="sexo" required>
+                <option value="">selecciona una opcion</option>
+                <option value="F">Femenino</option>
+                <option value="M">Masculino</option>
+            </select>
+
+            <label>turno solicitado</label>
+            <select name="turno" required>
+                <option value="Matutino">Matutino</option>
+                <option value="Vespertino">Vespertino</option>
+            </select>
+
+            <label>fecha de nacimiento</label>
+            <input type="date" name="nacimiento" required>
+
+            <label>edad</label>
+            <input type="number" name="edad">
+
+            <label>telefono</label>
+            <input type="tel" name="telefono" required>
+
+            <label>correo electronico</label>
+            <input type="email" name="correo" required>
+
+            <!-- Datos de secundaria -->
+            <label>secundaria de procedencia (nombre)</label>
+            <input type="text" name="secundaria" required>
+
+            <label>tipo / opción de secundaria de egreso</label>
+            <input type="text" name="secundaria_egreso" placeholder="Ej. 05-Secundaria Estatal General">
+
+            <label>año en que concluyó la secundaria</label>
+            <input type="number" name="anio_secundaria">
+
+            <label>entidad de la secundaria</label>
+            <select name="entidad_secundaria" required>
+                <option value="">selecciona un estado</option>
+                <option value="Aguascalientes">Aguascalientes</option>
+                <option value="Baja California">Baja California</option>
+                <option value="Baja California Sur">Baja California Sur</option>
+                <option value="Campeche">Campeche</option>
+                <option value="Chiapas">Chiapas</option>
+                <option value="Chihuahua">Chihuahua</option>
+                <option value="Ciudad de México">Ciudad de México</option>
+                <option value="Coahuila">Coahuila</option>
+                <option value="Colima">Colima</option>
+                <option value="Durango">Durango</option>
+                <option value="Estado de México">Estado de México</option>
+                <option value="Guanajuato">Guanajuato</option>
+                <option value="Guerrero">Guerrero</option>
+                <option value="Hidalgo">Hidalgo</option>
+                <option value="Jalisco">Jalisco</option>
+                <option value="Michoacán">Michoacán</option>
+                <option value="Morelos">Morelos</option>
+                <option value="Nayarit">Nayarit</option>
+                <option value="Nuevo León">Nuevo León</option>
+                <option value="Oaxaca">Oaxaca</option>
+                <option value="Puebla">Puebla</option>
+                <option value="Querétaro">Querétaro</option>
+                <option value="Quintana Roo">Quintana Roo</option>
+                <option value="San Luis Potosí" selected>San Luis Potosí</option>
+                <option value="Sinaloa">Sinaloa</option>
+                <option value="Sonora">Sonora</option>
+                <option value="Tabasco">Tabasco</option>
+                <option value="Tamaulipas">Tamaulipas</option>
+                <option value="Tlaxcala">Tlaxcala</option>
+                <option value="Veracruz">Veracruz</option>
+                <option value="Yucatán">Yucatán</option>
+                <option value="Zacatecas">Zacatecas</option>
+            </select>
+
+            <label>promedio de secundaria</label>
+            <input type="number" name="promedio" step="0.1" required>
+
+            <!-- Domicilio y Tutor -->
+            <label>calle y número</label>
+            <input type="text" name="domicilio" required>
+
+            <label>colonia</label>
+            <input type="text" name="colonia">
+
+            <label>código postal</label>
+            <input type="text" name="cp">
+
+            <label>municipio o delegación</label>
+            <input type="text" name="municipio" value="Matehuala" required>
+
+            <label>entidad federativa</label>
+            <select name="entidad_federativa" required>
+                <option value="">selecciona un estado</option>
+                <option value="Aguascalientes">Aguascalientes</option>
+                <option value="Baja California">Baja California</option>
+                <option value="Baja California Sur">Baja California Sur</option>
+                <option value="Campeche">Campeche</option>
+                <option value="Chiapas">Chiapas</option>
+                <option value="Chihuahua">Chihuahua</option>
+                <option value="Ciudad de México">Ciudad de México</option>
+                <option value="Coahuila">Coahuila</option>
+                <option value="Colima">Colima</option>
+                <option value="Durango">Durango</option>
+                <option value="Estado de México">Estado de México</option>
+                <option value="Guanajuato">Guanajuato</option>
+                <option value="Guerrero">Guerrero</option>
+                <option value="Hidalgo">Hidalgo</option>
+                <option value="Jalisco">Jalisco</option>
+                <option value="Michoacán">Michoacán</option>
+                <option value="Morelos">Morelos</option>
+                <option value="Nayarit">Nayarit</option>
+                <option value="Nuevo León">Nuevo León</option>
+                <option value="Oaxaca">Oaxaca</option>
+                <option value="Puebla">Puebla</option>
+                <option value="Querétaro">Querétaro</option>
+                <option value="Quintana Roo">Quintana Roo</option>
+                <option value="San Luis Potosí" selected>San Luis Potosí</option>
+                <option value="Sinaloa">Sinaloa</option>
+                <option value="Sonora">Sonora</option>
+                <option value="Tabasco">Tabasco</option>
+                <option value="Tamaulipas">Tamaulipas</option>
+                <option value="Tlaxcala">Tlaxcala</option>
+                <option value="Veracruz">Veracruz</option>
+                <option value="Yucatán">Yucatán</option>
+                <option value="Zacatecas">Zacatecas</option>
+            </select>
+
+            <label>nombre del padre, madre o tutor</label>
+            <input type="text" name="tutor" required>
+
+            <label>telefono del tutor (teléfono 1)</label>
+            <input type="tel" name="telefonotutor" required>
+
+            <label>teléfono 2 (opcional)</label>
+            <input type="tel" name="telefonotutor2">
+
+            <!-- Datos del examen (Informativos/Bloqueados) -->
+            <label>fecha y hora del examen</label>
+            <input type="text" name="fecha_examen" value="17 de Junio a las 9:00 am" readonly>
+
+            <label>aula</label>
+            <input type="text" name="aula" value="1" readonly>
+
+            <button type="submit">registrar</button>
+            <p id="mensaje"></p>
+        </form>
+    </main>
+</body>
+</html>

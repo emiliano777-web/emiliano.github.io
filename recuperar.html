@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>consultar registros</title>
+    <link rel="stylesheet" href="css/estilo1.css">
+</head>
+<body>
+    <header>
+        <h1>registros de preinscripcion</h1>
+    </header>
+    <nav>
+        <a href="reinscripcio.html">formulario</a>
+        <a href="recuperar.html">consultar registros</a>
+    </nav>
+    <main>
+        <h2>alumnos registrados</h2>
+        <input type="search" id="busqueda" placeholder="buscar por nombre, curp o número de ficha">
+        <div class="tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ficha</th>
+                        <th>nombre(s)</th>
+                        <th>apellido paterno</th>
+                        <th>apellido materno</th>
+                        <th>curp</th>
+                        <th>especialidad (opc. 1)</th>
+                        <th>teléfono</th>
+                        <th>secundaria</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla">
+                    <!-- Los registros se cargarán dinámicamente mediante JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        <p id="mensaje"></p>
+    </main>
+    <script src="js/recuperar.js"></script>
+</body>
+</html>

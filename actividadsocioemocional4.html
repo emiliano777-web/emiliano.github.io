@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lo siento y me muevo</title>
+    <link rel="stylesheet" href="css/estilocuatro.css">
+</head>
+<body>
+
+    <header>
+        <h1>Lo siento y me muevo</h1>
+        <p>Salud Mental para las y los Jóvenes - El ABC de las Emociones</p>
+    </header>
+
+    <main class="container">
+        
+        <!-- ¿Qué son las emociones? -->
+        <section class="card">
+            <h2>¿Qué son las emociones?</h2>
+            <p>Las emociones son respuestas psicofisiológicas complejas que experimentamos de manera natural ante diferentes estímulos internos o externos de nuestro entorno. Las experimentamos porque actúan como un sistema de supervivencia y adaptación que nos ayuda a evaluar lo que sucede a nuestro alrededor. Estas reacciones influyen directamente en nuestra manera de actuar, en la toma de decisiones y en cómo nos relacionamos afectivamente con otras personas en el día a día.</p>
+        </section>
+
+        <!-- Las emociones y el cuerpo -->
+        <section class="card">
+            <h2>Las emociones y el cuerpo</h2>
+            <p>El cuerpo humano es un reflejo constante de lo que sentimos por dentro; podemos expresar nuestras emociones mediante gestos, posturas, movimientos y expresiones en el rostro. Por ejemplo, una persona puede manifestar alegría con una sonrisa abierta y saltos energéticos, tristeza bajando la mirada y encorvando los hombros, enojo con los puños apretados y el ceño fruncido, miedo temblando y retrocediendo, o sorpresa abriendo grandes los ojos y la boca.</p>
+        </section>
+
+        <!-- Cinco emociones que podemos experimentar -->
+        <section class="card">
+            <h2>Cinco emociones que podemos experimentar</h2>
+            
+            <div class="emotion-item">
+                <h3>😄 Alegría</h3>
+                <p>Es una emoción placentera que surge ante el bienestar, el éxito o la compañía de seres queridos. Se expresa corporalmente con una sonrisa radiante, risas espontáneas, energía desbordada y una postura corporal abierta y relajada.</p>
+            </div>
+
+            <div class="emotion-item">
+                <h3>😢 Tristeza</h3>
+                <p>Aparece ante la pérdida, la decepción o la ausencia de algo significativo. Solemos expresarla adoptando una postura encorvada, con mirada baja, llanto, voz temblorosa y una disminución general en el ritmo de nuestros movimientos.</p>
+            </div>
+
+            <div class="emotion-item">
+                <h3>😠 Enojo</h3>
+                <p>Se manifiesta cuando percibimos una injusticia, un obstáculo o una ofensa hacia nosotros. Se expresa corporalmente con el ceño fruncido, tensión en los músculos, mandíbula apretada, puños cerrados y movimientos firmes o bruscos.</p>
+            </div>
+
+            <div class="emotion-item">
+                <h3>😨 Miedo</h3>
+                <p>Es una reacción de alerta ante un peligro real o imaginario que busca protegernos. Se expresa mediante el parpadeo rápido, el cuerpo tenso o rígido, temblores en las extremidades y una tendencia instintiva a huir o retroceder.</p>
+            </div>
+
+            <div class="emotion-item">
+                <h3>😲 Sorpresa</h3>
+                <p>Surge de manera repentina ante algo inesperado, ya sea positivo o negativo. Se expresa corporalmente abriendo los ojos de par en par, elevando las cejas, abriendo ligeramente la boca y deteniendo momentáneamente el movimiento.</p>
+            </div>
+        </section>
+
+        <!-- ¿Todas las personas expresan sus emociones igual? -->
+        <section class="card">
+            <h2>¿Todas las personas expresan sus emociones igual?</h2>
+            <p>Dos personas pueden reaccionar de manera completamente distinta ante una misma situación debido a sus vivencias personales, su contexto familiar, su cultura y su propia personalidad. Por esta razón, es fundamental no juzgar a los demás por sus gestos, movimientos o expresiones particulares, ya que cada individuo procesa y exterioriza lo que siente de un modo único y totalmente válido.</p>
+        </section>
+
+        <!-- La importancia del respeto -->
+        <section class="card">
+            <h2>La importancia del respeto</h2>
+            <p>Respetar las emociones de otras personas implica validar lo que sienten sin minimizar su experiencia, evitando por completo las burlas, los juicios o los comentarios despectivos. Ofrecer apoyo genuino cuando alguien se siente triste, preocupado, enojado o asustado fortalece los lazos de confianza, fomenta la empatía comunitaria y crea un entorno seguro donde todos los jóvenes pueden cuidar su salud mental en conjunto.</p>
+        </section>
+
+        <!-- Formulario -->
+        <section class="card form-card">
+            <h2>Reflexión Final</h2>
+            <form id="emotionForm">
+                <div class="form-group">
+                    <label for="nombre">Nombre del estudiante:</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Escribe tu nombre completo">
+                </div>
+
+                <div class="form-group">
+                    <label for="emocion">Selecciona una emoción:</label>
+                    <select id="emocion" name="emocion" required>
+                        <option value="">-- Elige una opción --</option>
+                        <option value="Alegría">Alegría</option>
+                        <option value="Tristeza">Tristeza</option>
+                        <option value="Enojo">Enojo</option>
+                        <option value="Miedo">Miedo</option>
+                        <option value="Sorpresa">Sorpresa</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="expresionCuerpo">¿Cómo expresarías esa emoción mediante tu cuerpo?</label>
+                    <textarea id="expresionCuerpo" name="expresionCuerpo" rows="3" required placeholder="Describe tus gestos, postura o movimientos..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="respetoRazon">¿Por qué debemos respetar la forma en que otras personas expresan sus emociones?</label>
+                    <textarea id="respetoRazon" name="respetoRazon" rows="3" required placeholder="Escribe tu reflexión..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Enviar respuestas</button>
+            </form>
+
+            <!-- Contenedor para mostrar los resultados en la página -->
+            <div id="resultado" class="result-box" style="display: none;">
+                <h3>Respuestas Registradas:</h3>
+                <p><strong>Estudiante:</strong> <span id="resNombre"></span></p>
+                <p><strong>Emocion:</strong> <span id="resEmocion"></span></p>
+                <p><strong>Expresión corporal:</strong> <span id="resCuerpo"></span></p>
+                <p><strong>Respeto:</strong> <span id="resRespeto"></span></p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Actividad Escolar: El ABC de las Emociones</p>
+    </footer>
+
+    <script src="js/scriptcuatro.js"></script>
+</body>
+</html>

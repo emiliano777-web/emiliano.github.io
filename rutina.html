@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack - Mi rutina</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header>
+        <h1>💪 FitTrack</h1>
+        <p>Organiza tu entrenamiento y registra tu progreso</p>
+    </header>
+    <nav>
+        <a href="paginapropia.html">Inicio</a>
+        <a href="rutina.html">Mi rutina</a>
+        <a href="progreso.html">Progreso</a>
+    </nav>
+    <main>
+        <section id="rutina">
+            <h2>🏋️ Crear mi rutina</h2>
+            <div class="formulario">
+                <label for="dia">Día:</label>
+                <select id="dia">
+                    <option value="Lunes">Lunes</option>
+                    <option value="Martes">Martes</option>
+                    <option value="Miércoles">Miércoles</option>
+                    <option value="Jueves">Jueves</option>
+                    <option value="Viernes">Viernes</option>
+                    <option value="Sábado">Sábado</option>
+                </select>
+                <label for="ejercicio">Ejercicio:</label>
+                <input type="text" id="ejercicio" placeholder="Ejemplo: Sentadillas">
+                <label for="series">Series:</label>
+                <input type="number" id="series" placeholder="3">
+                <label for="repeticiones">Repeticiones:</label>
+                <input type="number" id="repeticiones" placeholder="10">
+                <button onclick="agregarEjercicio()">
+                    Agregar ejercicio
+                </button>
+            </div>
+            <h3>Mi rutina</h3>
+            <div id="listaRutina">
+                <p>Aún no has agregado ejercicios.</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>© 2026 FitTrack | Proyecto escolar</p>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>
