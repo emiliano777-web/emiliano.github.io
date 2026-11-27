@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario de registro de aspirantes y alumnos creado con Vue 3.">
+    <title>Registro de alumnos</title>
+    <link rel="stylesheet" href="css/Registro_de_alumnos.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js" defer></script>
+    <script src="js/Registro_de_alumnos.js" defer></script>
+</head>
+<body>
+    <main id="app" class="page" v-cloak>
+        <header class="page-header">
+            <p class="eyebrow">Admisiones · Registro</p>
+            <h1>Registro de alumnos</h1>
+            <p>Completa la ficha con los datos del aspirante, su escuela de procedencia y la información de contacto.</p>
+        </header>
+
+        <form class="form-card" @submit.prevent="registerStudent">
+            <section class="form-section" aria-labelledby="ficha-heading">
+                <div class="section-heading">
+                    <h2 id="ficha-heading">Datos de la ficha</h2>
+                    <p>Indica el ciclo escolar y las especialidades solicitadas en orden de preferencia.</p>
+                </div>
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="folio">Número de ficha</label>
+                        <input id="folio" :value="folio" readonly>
+                    </div>
+                    <div class="field">
+                        <label for="ciclo">Ciclo escolar</label>
+                        <input id="ciclo" v-model.trim="form.cycle" required maxlength="20" placeholder="2023-2024">
+                    </div>
+                    <div class="field">
+                        <label for="aula">Aula del examen</label>
+                        <input id="aula" v-model.trim="form.classroom" required maxlength="20">
+                    </div>
+                    <fieldset class="field field-full">
+                        <legend>Especialidad solicitada</legend>
+                        <div class="field-grid">
+                            <div class="field" v-for="(choice, index) in specialtiesSelected" :key="index">
+                                <label :for="'especialidad-' + index">Opción {{ index + 1 }}</label>
+                                <select :id="'especialidad-' + index" v-model="specialtiesSelected[index]" :required="index === 0">
+                                    <option value="">Selecciona una especialidad</option>
+                                    <option v-for="specialty in specialties" :key="specialty" :value="specialty">
+                                        {{ specialty }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="personal-heading">
+                <div class="section-heading">
+                    <h2 id="personal-heading">Datos del aspirante</h2>
+                    <p>Escribe el nombre como aparece en sus documentos oficiales.</p>
+                </div>
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="paterno">Apellido paterno</label>
+                        <input id="paterno" v-model.trim="form.paternalSurname" autocomplete="family-name" required maxlength="60">
+                    </div>
+                    <div class="field">
+                        <label for="materno">Apellido materno</label>
+                        <input id="materno" v-model.trim="form.maternalSurname" required maxlength="60">
+                    </div>
+                    <div class="field">
+                        <label for="nombres">Nombre(s)</label>
+                        <input id="nombres" v-model.trim="form.givenNames" autocomplete="given-name" required maxlength="80">
+                    </div>
+                    <div class="field field-wide">
+                        <label for="curp">CURP</label>
+                        <input id="curp" :value="form.curp" @input="normalizeCurp" required minlength="18" maxlength="18" pattern="[A-Z0-9]{18}" autocomplete="off" aria-describedby="curp-help">
+                        <small class="help" id="curp-help">18 caracteres alfanuméricos.</small>
+                    </div>
+                    <fieldset class="field">
+                        <legend>Sexo</legend>
+                        <div class="choice-list">
+                            <label class="choice"><input v-model="form.sex" type="radio" name="sexo" value="Masculino" required> Masculino</label>
+                            <label class="choice"><input v-model="form.sex" type="radio" name="sexo" value="Femenino"> Femenino</label>
+                        </div>
+                    </fieldset>
+                    <div class="field">
+                        <label for="fecha-nacimiento">Fecha de nacimiento</label>
+                        <input id="fecha-nacimiento" v-model="form.birthDate" type="date" :max="today" required>
+                    </div>
+                    <div class="field">
+                        <label for="edad">Edad</label>
+                        <input id="edad" :value="age === null ? '' : age" readonly aria-describedby="edad-help">
+                        <small class="help" id="edad-help">Se calcula con la fecha de nacimiento.</small>
+                    </div>
+                    <fieldset class="field field-wide">
+                        <legend>Turno solicitado</legend>
+                        <div class="choice-list">
+                            <label class="choice"><input v-model="form.shift" type="radio" name="turno" value="Matutino" required> Matutino</label>
+                            <label class="choice"><input v-model="form.shift" type="radio" name="turno" value="Vespertino"> Vespertino</label>
+                        </div>
+                    </fieldset>
+                </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="school-heading">
+                <div class="section-heading">
+                    <h2 id="school-heading">Estudios de secundaria</h2>
+                    <p>Datos de la escuela y del ciclo en que concluyó sus estudios.</p>
+                </div>
+                <div class="field-grid">
+                    <div class="field field-wide">
+                        <label for="secundaria">Nombre de la secundaria de procedencia</label>
+                        <input id="secundaria" v-model.trim="form.secondarySchool" required maxlength="120">
+                    </div>
+                    <div class="field">
+                        <label for="tipo-secundaria">Secundaria de egreso</label>
+                        <select id="tipo-secundaria" v-model="form.secondaryType" required>
+                            <option value="">Selecciona una opción</option>
+                            <option v-for="type in secondaryTypes" :key="type" :value="type">{{ type }}</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="promedio">Promedio de secundaria</label>
+                        <input id="promedio" v-model.number="form.average" type="number" min="0" max="10" step="0.1" required>
+                    </div>
+                    <div class="field">
+                        <label for="anio-egreso">Año en que concluyó</label>
+                        <input id="anio-egreso" v-model.number="form.graduationYear" type="number" min="1950" :max="currentYear" required>
+                    </div>
+                    <div class="field field-wide">
+                        <label for="estado-secundaria">Entidad de la secundaria</label>
+                        <select id="estado-secundaria" v-model="form.secondaryState" required>
+                            <option value="">Selecciona una entidad</option>
+                            <option v-for="state in states" :key="state" :value="state">{{ state }}</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="contact-heading">
+                <div class="section-heading">
+                    <h2 id="contact-heading">Datos del padre, madre o tutor</h2>
+                    <p>Agrega un contacto responsable y el domicilio del aspirante.</p>
+                </div>
+                <div class="field-grid">
+                    <div class="field field-full">
+                        <label for="tutor">Nombre del padre, madre o tutor</label>
+                        <input id="tutor" v-model.trim="form.guardianName" required maxlength="120">
+                    </div>
+                    <div class="field field-wide">
+                        <label for="calle">Calle y número</label>
+                        <input id="calle" v-model.trim="form.street" autocomplete="street-address" required maxlength="120">
+                    </div>
+                    <div class="field">
+                        <label for="colonia">Colonia</label>
+                        <input id="colonia" v-model.trim="form.neighborhood" required maxlength="80">
+                    </div>
+                    <div class="field">
+                        <label for="codigo-postal">Código postal</label>
+                        <input id="codigo-postal" v-model.trim="form.postalCode" inputmode="numeric" pattern="[0-9]{5}" minlength="5" maxlength="5" required>
+                    </div>
+                    <div class="field">
+                        <label for="municipio">Delegación o municipio</label>
+                        <input id="municipio" v-model.trim="form.municipality" required maxlength="80">
+                    </div>
+                    <div class="field">
+                        <label for="entidad">Entidad federativa</label>
+                        <select id="entidad" v-model="form.state" required>
+                            <option value="">Selecciona una entidad</option>
+                            <option v-for="state in states" :key="state" :value="state">{{ state }}</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="ciudad">Ciudad</label>
+                        <input id="ciudad" v-model.trim="form.city" required maxlength="80">
+                    </div>
+                    <div class="field">
+                        <label for="telefono1">Teléfono 1</label>
+                        <input id="telefono1" v-model.trim="form.phone1" type="tel" inputmode="tel" pattern="[0-9]{10,12}" minlength="10" maxlength="12" placeholder="10 a 12 dígitos" required>
+                    </div>
+                    <div class="field">
+                        <label for="telefono2">Teléfono 2 (opcional)</label>
+                        <input id="telefono2" v-model.trim="form.phone2" type="tel" inputmode="tel" pattern="[0-9]{10,12}" minlength="10" maxlength="12" placeholder="10 a 12 dígitos">
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="exam-heading">
+                <div class="section-heading">
+                    <h2 id="exam-heading">Examen de admisión</h2>
+                </div>
+                <div class="field-grid">
+                    <div class="field field-wide">
+                        <label for="fecha-examen">Fecha y hora del examen</label>
+                        <input id="fecha-examen" v-model="form.examDate" type="datetime-local" required>
+                    </div>
+                    <div class="field">
+                        <label for="aula-examen">Aula</label>
+                        <input id="aula-examen" :value="form.classroom" readonly>
+                    </div>
+                </div>
+            </section>
+
+            <p v-if="formError" class="error-message" role="alert">{{ formError }}</p>
+            <p v-if="storageError" class="error-message" role="alert">{{ storageError }}</p>
+            <p v-if="successMessage" class="success" role="status">{{ successMessage }}</p>
+            <p class="notice">Para escribir directamente en la carpeta Paginaweb, selecciónala abajo y autoriza el acceso. El archivo registro_alumnos.json se actualizará al agregar o quitar fichas; tendrás que volver a seleccionar la carpeta al abrir la página otra vez. Contiene datos personales y se queda en tu dispositivo; no se envía al servidor.</p>
+
+            <div class="form-actions">
+                <button class="button button-secondary" type="button" @click="cancelForm">Cancelar</button>
+                <button class="button button-primary" type="submit" :disabled="storageBlocked || !folderName || isSelectingFolder">Guardar registro</button>
+            </div>
+        </form>
+
+        <section class="records-card" aria-labelledby="records-heading">
+            <div class="records-toolbar">
+                <div class="section-heading">
+                    <h2 id="records-heading">Registros guardados</h2>
+                    <p>{{ students.length }} {{ students.length === 1 ? 'registro' : 'registros' }}</p>
+                </div>
+                <div class="records-actions">
+                    <button class="button button-secondary" type="button" @click="selectFolder" :disabled="isSelectingFolder">
+                        {{ isSelectingFolder ? 'Seleccionando carpeta...' : (folderName ? 'Cambiar carpeta' : 'Seleccionar carpeta Paginaweb') }}
+                    </button>
+                    <button class="button button-secondary" type="button" @click="exportJson" :disabled="students.length === 0">
+                        Exportar JSON
+                    </button>
+                </div>
+            </div>
+            <p v-if="folderName" class="folder-status" role="status">Carpeta conectada: {{ folderName }}/registro_alumnos.json</p>
+            <p v-else class="folder-status folder-status-warning">Selecciona la carpeta Paginaweb antes de guardar registros.</p>
+            <p v-if="students.length === 0" class="empty-state">Todavía no hay registros guardados. Completa la ficha para agregar uno.</p>
+            <ul v-else class="records-list">
+                <li v-for="student in students" :key="student.folio" class="record">
+                    <div>
+                        <p><strong>Ficha {{ student.folio }} · {{ student.fullName }}</strong></p>
+                        <p class="record-meta">{{ student.cycle }} · {{ student.shift }} · {{ student.specialty }}</p>
+                    </div>
+                    <button class="button button-secondary button-remove" type="button" :aria-label="'Eliminar ficha ' + student.folio" :disabled="!folderName" @click="removeStudent(student.folio)">Quitar</button>
+                </li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>
