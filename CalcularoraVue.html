@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculadora interactiva hecha con Vue 3.">
+    <title>Calculadora con Vue</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fondo: #f1f5f4;
+            --tinta: #172a2a;
+            --suave: #6b7c7a;
+            --verde: #176b58;
+            --menta: #dff3ea;
+            --linea: #e4ece9;
+            --blanco: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem 1rem;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(87, 173, 139, .14), transparent 30rem),
+                var(--fondo);
+            color: var(--tinta);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+
+        [v-cloak] {
+            display: none;
+        }
+
+        .app-shell {
+            width: min(100%, 430px);
+            margin: 0 auto;
+        }
+
+        .page-heading {
+            margin: 0 0 1.25rem;
+        }
+
+        .eyebrow {
+            margin: 0 0 .45rem;
+            color: var(--verde);
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2rem, 8vw, 2.7rem);
+            letter-spacing: -.05em;
+        }
+
+        .page-heading p:last-child {
+            margin: .55rem 0 0;
+            color: var(--suave);
+            line-height: 1.5;
+        }
+
+        .calculator {
+            overflow: hidden;
+            padding: .8rem;
+            border: 1px solid rgba(23, 42, 42, .06);
+            border-radius: 1.5rem;
+            background: var(--blanco);
+            box-shadow: 0 1.5rem 4rem rgba(28, 57, 48, .13);
+        }
+
+        .screen {
+            display: flex;
+            min-height: 172px;
+            flex-direction: column;
+            justify-content: flex-end;
+            margin-bottom: .8rem;
+            padding: 1.3rem 1.2rem;
+            border-radius: 1.05rem;
+            background: #172f2d;
+            color: var(--blanco);
+            text-align: right;
+        }
+
+        .screen-expression {
+            min-height: 1.4rem;
+            margin: 0 0 .45rem;
+            color: #b7d4cb;
+            font-size: .9rem;
+        }
+
+        .screen-value {
+            display: block;
+            overflow: hidden;
+            font-size: clamp(2.4rem, 12vw, 3.6rem);
+            font-variant-numeric: tabular-nums;
+            font-weight: 650;
+            letter-spacing: -.06em;
+            line-height: 1.15;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .screen-hint {
+            min-height: 1.2rem;
+            margin: .5rem 0 0;
+            color: #b7d4cb;
+            font-size: .75rem;
+        }
+
+        .screen-hint.error {
+            color: #ffd1c9;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: .55rem;
+        }
+
+        .scientific-keys {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: .55rem;
+            margin-bottom: .55rem;
+        }
+
+        .key {
+            min-height: 64px;
+            border: 0;
+            border-radius: 1rem;
+            background: #f2f6f5;
+            color: var(--tinta);
+            cursor: pointer;
+            font: inherit;
+            font-size: 1.25rem;
+            font-weight: 650;
+            transition: background-color .15s ease, transform .15s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .key:hover {
+            background: #e7efec;
+        }
+
+        .key:active {
+            transform: scale(.96);
+        }
+
+        .key:focus-visible {
+            outline: 3px solid #68b99b;
+            outline-offset: 2px;
+        }
+
+        .key-utility {
+            background: var(--menta);
+            color: var(--verde);
+        }
+
+        .key-scientific {
+            grid-column: span 1;
+            background: var(--menta);
+            color: var(--verde);
+        }
+
+        .key-power {
+            grid-column: span 2;
+        }
+
+        .key-operator {
+            background: #eaf3ef;
+            color: var(--verde);
+            font-size: 1.45rem;
+        }
+
+        .key-operator.is-active {
+            background: var(--verde);
+            color: var(--blanco);
+        }
+
+        .key-equals {
+            background: var(--verde);
+            color: var(--blanco);
+            font-size: 1.5rem;
+        }
+
+        .key-equals:hover {
+            background: #125643;
+        }
+
+        .key-zero {
+            grid-column: span 2;
+            text-align: left;
+            padding-left: 1.5rem;
+        }
+
+        .keyboard-hint {
+            margin: 1rem 0 .3rem;
+            color: var(--suave);
+            font-size: .8rem;
+            text-align: center;
+        }
+
+        .load-error {
+            padding: 1rem;
+            border-radius: .75rem;
+            background: #fff0ed;
+            color: #8b241a;
+        }
+
+        @media (max-width: 380px) {
+            body {
+                padding: 1rem .7rem;
+            }
+
+            .key {
+                min-height: 58px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js" defer></script>
+    <script src="js/CalcularoraVue.js" defer></script>
+</head>
+<body>
+    <main id="app" class="app-shell" v-cloak>
+        <header class="page-heading">
+            <p class="eyebrow">Proyecto interactivo · Vue 3</p>
+            <h1>Calculadora</h1>
+            <p>Realiza operaciones básicas y potencias con los botones o con el teclado.</p>
+        </header>
+
+        <section class="calculator" aria-label="Calculadora">
+            <div class="screen" role="status" aria-live="polite" aria-atomic="true">
+                <p class="screen-expression">{{ expressionText || 'Lista para calcular' }}</p>
+                <output class="screen-value" aria-label="Valor actual">{{ display }}</output>
+                <p class="screen-hint" :class="{ error: errorMessage }">
+                    {{ errorMessage || 'Escribe una operación' }}
+                </p>
+            </div>
+
+            <div class="scientific-keys" aria-label="Operaciones científicas">
+                <button class="key key-scientific key-power" type="button" aria-label="Elevar a una potencia" @click="setOperator('power')">xʸ</button>
+                <button class="key key-scientific" type="button" aria-label="Elevar al cuadrado" @click="squareCurrent">x²</button>
+                <button class="key key-scientific" type="button" aria-label="Raíz cuadrada" @click="calculateSquareRoot">√x</button>
+            </div>
+
+            <div class="keypad">
+                <button class="key key-utility" type="button" aria-label="Borrar todo" @click="clearAll">AC</button>
+                <button class="key key-utility" type="button" aria-label="Cambiar signo" @click="toggleSign">±</button>
+                <button class="key key-utility" type="button" aria-label="Porcentaje" @click="applyPercentage">%</button>
+                <button class="key key-operator" :class="{ 'is-active': operator === 'divide' }" type="button" aria-label="Dividir" @click="setOperator('divide')">÷</button>
+
+                <button class="key" type="button" @click="inputDigit('7')">7</button>
+                <button class="key" type="button" @click="inputDigit('8')">8</button>
+                <button class="key" type="button" @click="inputDigit('9')">9</button>
+                <button class="key key-operator" :class="{ 'is-active': operator === 'multiply' }" type="button" aria-label="Multiplicar" @click="setOperator('multiply')">×</button>
+
+                <button class="key" type="button" @click="inputDigit('4')">4</button>
+                <button class="key" type="button" @click="inputDigit('5')">5</button>
+                <button class="key" type="button" @click="inputDigit('6')">6</button>
+                <button class="key key-operator" :class="{ 'is-active': operator === 'subtract' }" type="button" aria-label="Restar" @click="setOperator('subtract')">−</button>
+
+                <button class="key" type="button" @click="inputDigit('1')">1</button>
+                <button class="key" type="button" @click="inputDigit('2')">2</button>
+                <button class="key" type="button" @click="inputDigit('3')">3</button>
+                <button class="key key-operator" :class="{ 'is-active': operator === 'add' }" type="button" aria-label="Sumar" @click="setOperator('add')">+</button>
+
+                <button class="key key-zero" type="button" @click="inputDigit('0')">0</button>
+                <button class="key" type="button" aria-label="Punto decimal" @click="inputDecimal">.</button>
+                <button class="key key-equals" type="button" aria-label="Igual" @click="calculateResult">=</button>
+            </div>
+        </section>
+
+        <p class="keyboard-hint">Teclado: 0–9, +, −, *, /, ^, %, Enter y Escape para borrar.</p>
+    </main>
+</body>
+</html>
