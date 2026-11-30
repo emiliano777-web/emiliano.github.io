@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1019">
+  <title>Arma tu PC Gamer | PixelForge</title>
+  <link rel="stylesheet" href="css/mipaginalibre.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">⌘</span> PIXELFORGE</div>
+      <span class="nav-note">Tu setup, tus reglas. Arma algo increíble.</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div class="eyebrow">Configurador de PC gamer</div>
+      <h1>Arma tu próxima<br>máquina de juego.</h1>
+      <p>Elige cada pieza, compara precios y revisa el total de tu configuración. <strong>Todo en un solo lugar.</strong></p>
+    </section>
+
+    <section class="wrap builder" aria-label="Configurador de componentes">
+      <div>
+        <div class="section-heading">
+          <div>
+            <h2>Elige tus componentes</h2>
+            <p>Selecciona una opción en cada categoría para armar tu PC.</p>
+          </div>
+          <button class="reset" id="reset" type="button">Restablecer</button>
+        </div>
+        <div class="parts" id="parts"></div>
+      </div>
+
+      <aside class="summary" aria-live="polite">
+        <h2>Resumen de tu build</h2>
+        <p class="summary-intro">Tu configuración se actualiza al instante.</p>
+        <div class="total-label">Precio estimado</div>
+        <div class="total" id="total">$0</div>
+        <div class="budget-label">
+          <label for="budget">Tu presupuesto</label>
+          <span>$<input class="budget-input" id="budget" type="number" min="0" step="1000" value="30000" aria-label="Presupuesto en pesos mexicanos"></span>
+        </div>
+        <div class="meter" role="progressbar" aria-label="Presupuesto utilizado" aria-valuemin="0" aria-valuemax="100">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <div class="budget-status" id="budgetStatus"></div>
+        <ul class="summary-list" id="summaryList"></ul>
+        <div class="alerts" id="alerts"></div>
+        <p class="note">Precios de ejemplo en MXN, solo como referencia; pueden cambiar según tienda y disponibilidad. Verifica compatibilidad y precios antes de comprar.</p>
+      </aside>
+    </section>
+
+    <section class="wrap tips" aria-label="Consejos para elegir componentes">
+      <div class="tip"><b>🎮 Prioriza tu gráfica</b><span>La GPU suele tener el mayor impacto en el rendimiento de juegos.</span></div>
+      <div class="tip"><b>🧩 Revisa compatibilidad</b><span>Socket, memoria y espacio del gabinete importan tanto como el precio.</span></div>
+      <div class="tip"><b>⚡ Deja margen de potencia</b><span>Una fuente adecuada ayuda a mantener tu equipo estable y listo para crecer.</span></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">PixelForge · Configura con calma, juega a tu manera.</div></footer>
+
+  <script src="js/mipaginalibre.js" defer></script>
+</body>
+</html>
