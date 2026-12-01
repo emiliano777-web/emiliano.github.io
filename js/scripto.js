@@ -5,6 +5,19 @@ let productos = JSON.parse(localStorage.getItem("inventario")) || [];
 const formulario = document.getElementById("formularioProducto");
 const tabla = document.getElementById("tablaProductos");
 
+function actualizarResumen() {
+
+    const totalProductos = productos.length;
+    const valorInventario = productos.reduce((total, producto) => {
+        return total + producto.cantidad * producto.precio;
+    }, 0);
+
+    document.getElementById("totalProductos").textContent = totalProductos;
+    document.getElementById("valorInventario").textContent =
+        `$${valorInventario.toFixed(2)}`;
+
+}
+
 // Mostrar productos f
 function mostrarProductos() {
 
