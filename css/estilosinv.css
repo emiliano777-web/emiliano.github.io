@@ -1,0 +1,13 @@
+body { background-color: #f4f6f9; font-family: Arial, sans-serif; }
+
+.navbar { box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); }
+
+.card { border: none; border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+
+.card-header { font-weight: bold; }
+
+.table { vertical-align: middle; }
+
+.btn { border-radius: 5px; }
+
+h2 { color: #333; font-weight: bold; }
