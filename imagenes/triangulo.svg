@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" role="img" aria-labelledby="title">
+  <title id="title">Triángulo con base y altura</title>
+  <path d="M37 145 125 27 224 145Z" fill="#fff3df" stroke="#bd7417" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M125 27V145" fill="none" stroke="#bd7417" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="130" y="168" text-anchor="middle" fill="#88530f" font-family="Arial, sans-serif" font-size="14">base</text>
+  <text x="135" y="94" fill="#88530f" font-family="Arial, sans-serif" font-size="13">altura</text>
+</svg>

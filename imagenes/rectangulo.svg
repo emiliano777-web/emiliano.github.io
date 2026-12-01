@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" role="img" aria-labelledby="title">
+  <title id="title">Rectángulo con base y altura</title>
+  <rect x="37" y="43" width="186" height="94" rx="4" fill="#e8f7f4" stroke="#14877d" stroke-width="5"/>
+  <text x="130" y="158" text-anchor="middle" fill="#126c65" font-family="Arial, sans-serif" font-size="15">base</text>
+  <text x="130" y="97" text-anchor="middle" fill="#126c65" font-family="Arial, sans-serif" font-size="18" font-weight="700">base × altura</text>
+  <text x="224" y="95" text-anchor="middle" fill="#126c65" font-family="Arial, sans-serif" font-size="13" transform="rotate(90 224 95)">altura</text>
+</svg>

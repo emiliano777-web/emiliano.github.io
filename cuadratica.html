@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Resuelve ecuaciones cuadráticas ingresando los coeficientes a, b y c.">
+    <title>Solucionador de ecuaciones cuadráticas</title>
+    <link rel="stylesheet" href="css/actividades.css">
+    <script src="js/cuadratica.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-nav page-width" aria-label="Navegación principal">
+            <a class="brand" href="index3.html"><span class="brand-mark" aria-hidden="true">∑</span> Matemáticas en práctica</a>
+            <span class="nav-note">Álgebra</span>
+        </nav>
+    </header>
+
+    <main class="page-width page-main">
+        <a class="back-link" href="index3.html">← Volver a las actividades</a>
+
+        <header class="page-intro">
+            <p class="eyebrow">Actividad 1 · Álgebra</p>
+            <h1>Solución de ecuaciones cuadráticas</h1>
+            <p>Ingresa los coeficientes de <strong>ax² + bx + c = 0</strong>. Calcularemos el discriminante y mostraremos las soluciones.</p>
+        </header>
+
+        <section class="panel" aria-labelledby="coefficient-heading">
+            <h2 id="coefficient-heading">Escribe los coeficientes</h2>
+            <p class="panel-intro">El coeficiente a debe ser distinto de cero. Puedes usar números decimales.</p>
+            <form id="quadratic-form">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="coefficient-a">Coeficiente a</label>
+                        <input id="coefficient-a" name="a" type="number" step="any" required>
+                    </div>
+                    <div class="field">
+                        <label for="coefficient-b">Coeficiente b</label>
+                        <input id="coefficient-b" name="b" type="number" step="any" required>
+                    </div>
+                    <div class="field">
+                        <label for="coefficient-c">Coeficiente c</label>
+                        <input id="coefficient-c" name="c" type="number" step="any" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="button" type="submit">Resolver ecuación</button>
+                </div>
+            </form>
+
+            <section id="quadratic-result" class="result-box" aria-live="polite" aria-atomic="true" hidden>
+                <h3 id="result-title"></h3>
+                <p id="result-roots"></p>
+                <p id="result-detail" class="result-detail"></p>
+            </section>
+        </section>
+
+        <section class="panel">
+            <h2>Fórmula general</h2>
+            <p class="panel-intro">Primero se calcula el discriminante <strong>D = b² − 4ac</strong>. Después se aplica:</p>
+            <p><strong>x = (−b ± √D) / 2a</strong></p>
+            <p class="panel-intro">Si D es positivo hay dos soluciones reales; si es cero, una solución real doble; y si es negativo, las soluciones son complejas.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-width">Actividad de ecuaciones cuadráticas</div>
+    </footer>
+</body>
+</html>

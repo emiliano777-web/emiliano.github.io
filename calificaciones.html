@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Registra estudiantes y consulta el promedio de sus calificaciones parciales.">
+    <title>Registro de calificaciones parciales</title>
+    <link rel="stylesheet" href="css/actividades.css">
+    <script src="js/calificaciones.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-nav page-width" aria-label="Navegación principal">
+            <a class="brand" href="index3.html"><span class="brand-mark" aria-hidden="true">∑</span> Matemáticas en práctica</a>
+            <span class="nav-note">Registro escolar</span>
+        </nav>
+    </header>
+
+    <main class="page-width page-main">
+        <a class="back-link" href="index3.html">← Volver a las actividades</a>
+
+        <header class="page-intro">
+            <p class="eyebrow">Actividad 3 · Calificaciones</p>
+            <h1>Registro de calificaciones parciales</h1>
+            <p>Captura los datos del estudiante y sus tres parciales. El sistema calcula el promedio y muestra el resultado en la tabla.</p>
+        </header>
+
+        <section class="panel" aria-labelledby="student-form-heading">
+            <h2 id="student-form-heading">Datos del estudiante</h2>
+            <p class="panel-intro">Las calificaciones deben estar entre 0 y 10.</p>
+            <form id="grades-form">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="student-name">Nombre del estudiante</label>
+                        <input id="student-name" name="student" type="text" maxlength="100" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="student-group">Grupo</label>
+                        <input id="student-group" name="group" type="text" maxlength="30" required>
+                    </div>
+                    <div class="field">
+                        <label for="grade-one">Parcial 1</label>
+                        <input id="grade-one" name="partialOne" type="number" min="0" max="10" step="0.1" required>
+                    </div>
+                    <div class="field">
+                        <label for="grade-two">Parcial 2</label>
+                        <input id="grade-two" name="partialTwo" type="number" min="0" max="10" step="0.1" required>
+                    </div>
+                    <div class="field">
+                        <label for="grade-three">Parcial 3</label>
+                        <input id="grade-three" name="partialThree" type="number" min="0" max="10" step="0.1" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="button" type="submit">Registrar calificaciones</button>
+                    <p id="form-message" class="form-message" aria-live="polite"></p>
+                </div>
+            </form>
+        </section>
+
+        <section class="records-panel" aria-labelledby="records-heading">
+            <h2 id="records-heading">Alumnos registrados</h2>
+            <p id="empty-state" class="empty-state">Aún no hay calificaciones registradas.</p>
+            <div class="table-scroll">
+                <table class="records-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Estudiante</th>
+                            <th scope="col">Grupo</th>
+                            <th scope="col">Parcial 1</th>
+                            <th scope="col">Parcial 2</th>
+                            <th scope="col">Parcial 3</th>
+                            <th scope="col">Promedio</th>
+                            <th scope="col">Resultado</th>
+                            <th scope="col">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="grades-table"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-width">El promedio se calcula con los tres parciales; 6.0 o más es aprobatorio.</div>
+    </footer>
+</body>
+</html>

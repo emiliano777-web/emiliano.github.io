@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calcula el área y el perímetro de un cuadrado, rectángulo, triángulo y círculo.">
+    <title>Áreas y perímetros de figuras</title>
+    <link rel="stylesheet" href="css/actividades.css">
+    <script src="js/figuras.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-nav page-width" aria-label="Navegación principal">
+            <a class="brand" href="index3.html"><span class="brand-mark" aria-hidden="true">∑</span> Matemáticas en práctica</a>
+            <span class="nav-note">Geometría</span>
+        </nav>
+    </header>
+
+    <main class="page-width page-main">
+        <a class="back-link" href="index3.html">← Volver a las actividades</a>
+
+        <header class="page-intro">
+            <p class="eyebrow">Actividad 2 · Geometría</p>
+            <h1>Áreas y perímetros</h1>
+            <p>Elige una figura, ingresa sus medidas en centímetros y calcula su área y su perímetro.</p>
+        </header>
+
+        <section class="figure-grid" aria-label="Calculadoras de figuras geométricas">
+            <article class="figure-card">
+                <div class="figure-top">
+                    <img class="figure-image" src="imagenes/cuadrado.svg" alt="Diagrama de un cuadrado con sus lados iguales">
+                    <div>
+                        <h2>Cuadrado</h2>
+                        <p>Área = lado × lado<br>Perímetro = 4 × lado</p>
+                    </div>
+                </div>
+                <form class="figure-form" data-figure="square">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="square-side">Lado (cm)</label>
+                            <input id="square-side" name="side" type="number" min="0" step="any" required>
+                        </div>
+                    </div>
+                    <button class="button" type="submit">Calcular</button>
+                    <p class="figure-result" aria-live="polite"></p>
+                </form>
+            </article>
+
+            <article class="figure-card">
+                <div class="figure-top">
+                    <img class="figure-image" src="imagenes/rectangulo.svg" alt="Diagrama de un rectángulo con base y altura señaladas">
+                    <div>
+                        <h2>Rectángulo</h2>
+                        <p>Área = base × altura<br>Perímetro = 2 × (base + altura)</p>
+                    </div>
+                </div>
+                <form class="figure-form" data-figure="rectangle">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="rectangle-base">Base (cm)</label>
+                            <input id="rectangle-base" name="base" type="number" min="0" step="any" required>
+                        </div>
+                        <div class="field">
+                            <label for="rectangle-height">Altura (cm)</label>
+                            <input id="rectangle-height" name="height" type="number" min="0" step="any" required>
+                        </div>
+                    </div>
+                    <button class="button" type="submit">Calcular</button>
+                    <p class="figure-result" aria-live="polite"></p>
+                </form>
+            </article>
+
+            <article class="figure-card">
+                <div class="figure-top">
+                    <img class="figure-image" src="imagenes/triangulo.svg" alt="Diagrama de un triángulo con base, altura y lados señalados">
+                    <div>
+                        <h2>Triángulo</h2>
+                        <p>Área = (base × altura) ÷ 2<br>Perímetro = suma de sus lados</p>
+                    </div>
+                </div>
+                <form class="figure-form" data-figure="triangle">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="triangle-base">Base (cm)</label>
+                            <input id="triangle-base" name="base" type="number" min="0" step="any" required>
+                        </div>
+                        <div class="field">
+                            <label for="triangle-height">Altura (cm)</label>
+                            <input id="triangle-height" name="height" type="number" min="0" step="any" required>
+                        </div>
+                        <div class="field">
+                            <label for="triangle-side-a">Lado a (cm)</label>
+                            <input id="triangle-side-a" name="sideA" type="number" min="0" step="any" required>
+                        </div>
+                        <div class="field">
+                            <label for="triangle-side-b">Lado b (cm)</label>
+                            <input id="triangle-side-b" name="sideB" type="number" min="0" step="any" required>
+                        </div>
+                    </div>
+                    <button class="button" type="submit">Calcular</button>
+                    <p class="figure-result" aria-live="polite"></p>
+                </form>
+            </article>
+
+            <article class="figure-card">
+                <div class="figure-top">
+                    <img class="figure-image" src="imagenes/circulo.svg" alt="Diagrama de un círculo con su radio señalado">
+                    <div>
+                        <h2>Círculo</h2>
+                        <p>Área = π × radio²<br>Perímetro = 2 × π × radio</p>
+                    </div>
+                </div>
+                <form class="figure-form" data-figure="circle">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="circle-radius">Radio (cm)</label>
+                            <input id="circle-radius" name="radius" type="number" min="0" step="any" required>
+                        </div>
+                    </div>
+                    <button class="button" type="submit">Calcular</button>
+                    <p class="figure-result" aria-live="polite"></p>
+                </form>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-width">Las áreas se expresan en cm² y los perímetros en cm.</div>
+    </footer>
+</body>
+</html>

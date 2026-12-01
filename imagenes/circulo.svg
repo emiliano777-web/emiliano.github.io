@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" role="img" aria-labelledby="title">
+  <title id="title">Círculo con radio</title>
+  <circle cx="130" cy="90" r="64" fill="#f3eefe" stroke="#7651ad" stroke-width="5"/>
+  <circle cx="130" cy="90" r="4" fill="#52377e"/>
+  <path d="M130 90H194" fill="none" stroke="#52377e" stroke-width="3"/>
+  <text x="162" y="81" text-anchor="middle" fill="#52377e" font-family="Arial, sans-serif" font-size="15">radio</text>
+</svg>
