@@ -62,6 +62,17 @@ input:focus-visible {
     font-size: 1.03rem;
 }
 
+.hero .sync-status {
+    margin-top: 9px;
+    color: var(--green);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.hero .sync-status.error {
+    color: #a33b35;
+}
+
 .eyebrow {
     color: var(--blue);
     font-size: 0.69rem;

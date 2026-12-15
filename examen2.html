@@ -19,6 +19,9 @@
                 <span class="eyebrow">ATENCIÓN ESCOLAR</span>
                 <h1>Sistema de turnos</h1>
                 <p>Organiza la atención de alumnos con códigos QR.</p>
+                <p class="sync-status" :class="{ error: !disponible && !cargando }" role="status" aria-live="polite">
+                    {{ estadoSincronizacion }}
+                </p>
             </div>
             <div class="hero-icon" aria-hidden="true">QR</div>
         </header>
@@ -35,7 +38,7 @@
                 </div>
                 <p class="helper-text">Escanea el código del alumno para marcar su turno como atendido.</p>
                 <div class="scanner-actions">
-                    <button class="btn btn-primary" @click="iniciarscanner" :disabled="!!scanner">
+                    <button class="btn btn-primary" @click="iniciarscanner" :disabled="!disponible || !!scanner">
                         Activar cámara
                     </button>
                     <button class="btn btn-secondary" @click="detenerscanner" :disabled="!scanner">
@@ -52,8 +55,8 @@
                 <p class="helper-text">Agrega un alumno para generar su código personal.</p>
                 <form class="register-form" @submit.prevent="agregaralumno">
                     <label for="nombre-alumno">Nombre del alumno</label>
-                    <input id="nombre-alumno" v-model="nuevo.nombre" placeholder="Ej. Ana García" autocomplete="name">
-                    <button class="btn btn-success" type="submit">Agregar alumno</button>
+                    <input id="nombre-alumno" v-model="nuevo.nombre" placeholder="Ej. Ana García" autocomplete="name" maxlength="120" :disabled="!disponible">
+                    <button class="btn btn-success" type="submit" :disabled="!disponible || guardando">Agregar alumno</button>
                 </form>
             </section>
 
@@ -68,6 +71,7 @@
                 <label class="sr-only" for="buscar-alumno">Buscar alumno</label>
                 <input id="buscar-alumno" v-model="buscar" placeholder="Buscar por nombre..." class="buscador">
                 <div class="tabla-contenedor">
+                    <p v-if="cargando" class="empty-state">Cargando alumnos desde Google Sheets...</p>
                     <table>
                         <thead>
                             <tr>
@@ -86,15 +90,15 @@
                                 </td>
                                 <td>
                                     <div class="row-actions">
-                                        <button class="btn btn-small btn-secondary" @click="generarqr(alumno)">Ver QR</button>
-                                        <button v-if="!alumno.atendido" class="btn btn-small btn-success" @click="marcaratendido(alumno)">Atender</button>
+                                        <button class="btn btn-small btn-secondary" @click="generarqr(alumno)" :disabled="!disponible">Ver QR</button>
+                                        <button v-if="!alumno.atendido" class="btn btn-small btn-success" @click="marcaratendido(alumno)" :disabled="!disponible || guardando">Atender</button>
                                     </div>
                                 </td>
                             </tr>
                         </tbody>
                     </table>
-                    <p v-if="!alumnosfiltrados.length" class="empty-state">
-                        {{ buscar ? 'No se encontraron alumnos con ese nombre.' : 'Todavía no hay alumnos. Registra el primero arriba.' }}
+                    <p v-if="!cargando && !alumnosfiltrados.length" class="empty-state">
+                        {{ !disponible ? 'La lista solo está disponible desde la aplicación de Apps Script.' : buscar ? 'No se encontraron alumnos con ese nombre.' : 'Todavía no hay alumnos. Registra el primero arriba.' }}
                     </p>
                 </div>
             </section>

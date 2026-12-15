@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f6fb">
+    <title>Sistema de turnos | Atención escolar</title>
+    <link rel="stylesheet" href="css/examen2.css">
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <div id="app">
+        <header class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">ATENCIÓN ESCOLAR</span>
+                <h1>Sistema de turnos</h1>
+                <p>Organiza la atención de alumnos con códigos QR.</p>
+                <p class="sync-status" :class="{ error: !disponible && !cargando }" role="status" aria-live="polite">
+                    {{ estadoSincronizacion }}
+                </p>
+            </div>
+            <div class="hero-icon" aria-hidden="true">QR</div>
+        </header>
+        <main class="container">
+            <section class="panel scanner-panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">ACCESO RÁPIDO</span>
+                        <h2>Escanear código QR</h2>
+                    </div>
+                    <span class="live-indicator" :class="{ active: scanner }">
+                        <span></span>{{ scanner ? 'Cámara activa' : 'Cámara apagada' }}
+                    </span>
+                </div>
+                <p class="helper-text">Escanea el código del alumno para marcar su turno como atendido.</p>
+                <div class="scanner-actions">
+                    <button class="btn btn-primary" @click="iniciarscanner" :disabled="!disponible || !!scanner">
+                        Activar cámara
+                    </button>
+                    <button class="btn btn-secondary" @click="detenerscanner" :disabled="!scanner">
+                        Detener cámara
+                    </button>
+                </div>
+                <div id="reader" aria-label="Vista de la cámara para escanear códigos QR"></div>
+                <p v-if="mensaje" class="notice" role="status" aria-live="polite">{{ mensaje }}</p>
+            </section>
+
+            <section class="panel register-panel">
+                <span class="eyebrow">NUEVO TURNO</span>
+                <h2>Registrar alumno</h2>
+                <p class="helper-text">Agrega un alumno para generar su código personal.</p>
+                <form class="register-form" @submit.prevent="agregaralumno">
+                    <label for="nombre-alumno">Nombre del alumno</label>
+                    <input id="nombre-alumno" v-model="nuevo.nombre" placeholder="Ej. Ana García" autocomplete="name" maxlength="120" :disabled="!disponible">
+                    <button class="btn btn-success" type="submit" :disabled="!disponible || guardando">Agregar alumno</button>
+                </form>
+            </section>
+
+            <section class="panel list-panel">
+                <div class="section-heading list-heading">
+                    <div>
+                        <span class="eyebrow">CONTROL DE ATENCIÓN</span>
+                        <h2>Alumnos registrados</h2>
+                    </div>
+                    <span class="total-count">{{ alumnos.length }} {{ alumnos.length === 1 ? 'alumno' : 'alumnos' }}</span>
+                </div>
+                <label class="sr-only" for="buscar-alumno">Buscar alumno</label>
+                <input id="buscar-alumno" v-model="buscar" placeholder="Buscar por nombre..." class="buscador">
+                <div class="tabla-contenedor">
+                    <p v-if="cargando" class="empty-state">Cargando alumnos desde Google Sheets...</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Alumno</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="alumno in alumnosfiltrados" :key="alumno.id">
+                                <td>{{alumno.nombre}}</td>
+                                <td>
+                                    <span class="status-badge" :class="alumno.atendido ? 'atendido' : 'pendiente'">
+                                        {{alumno.atendido ? 'atendido' : 'pendiente'}}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="row-actions">
+                                        <button class="btn btn-small btn-secondary" @click="generarqr(alumno)" :disabled="!disponible">Ver QR</button>
+                                        <button v-if="!alumno.atendido" class="btn btn-small btn-success" @click="marcaratendido(alumno)" :disabled="!disponible || guardando">Atender</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p v-if="!cargando && !alumnosfiltrados.length" class="empty-state">
+                        {{ !disponible ? 'La lista solo está disponible desde la aplicación de Apps Script.' : buscar ? 'No se encontraron alumnos con ese nombre.' : 'Todavía no hay alumnos. Registra el primero arriba.' }}
+                    </p>
+                </div>
+            </section>
+        </main>
+        <div v-if="alumnoqr" class="modal-backdrop" @click.self="alumnoqr=null">
+            <section class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+                <button class="modal-close" aria-label="Cerrar código QR" @click="alumnoqr=null">×</button>
+                <span class="eyebrow">CÓDIGO PERSONAL</span>
+                <h2 id="qr-title">Código QR del alumno</h2>
+                <p class="helper-text">{{ alumnoqr.nombre }}</p>
+                <div id="codigoQR"></div>
+                <p class="qr-hint">Presenta este código al momento de recibir atención.</p>
+                <button class="btn btn-primary" @click="alumnoqr=null">Cerrar</button>
+            </section>
+        </div>
+    </div>
+    <script src="js/examen2.js"></script>
+
+</body>
+</html>
